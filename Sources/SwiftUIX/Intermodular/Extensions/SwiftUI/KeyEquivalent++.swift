@@ -42,11 +42,5 @@ extension KeyEquivalent {
 }
 #endif
 
-#if compiler(>=5.8)
-@available(iOS 14.0, macOS 11.0, *)
-@available(tvOS, unavailable)
-@available(watchOS, unavailable)
-extension KeyEquivalent: @unchecked Sendable {
-    
-}
-#endif
+// KeyEquivalent already conforms to Sendable in SwiftUI as of iOS 14.0, macOS 11.0
+// Removed redundant Sendable conformance to eliminate compiler warnings
